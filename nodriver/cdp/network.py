@@ -1348,9 +1348,6 @@ class Cookie:
     #: Cookie Priority
     priority: CookiePriority
 
-    #: True if cookie is SameParty.
-    same_party: bool
-
     #: Cookie source scheme type.
     source_scheme: CookieSourceScheme
 
@@ -1362,7 +1359,7 @@ class Cookie:
     #: Cookie expiration date as the number of seconds since the UNIX epoch.
     #: The value is set to -1 if the expiry date is not set.
     #: The value can be null for values that cannot be represented in
-    #: JSON (±Inf).
+    #: JSON (ï¿½Inf).
     expires: typing.Optional[float] = None
 
     #: Cookie SameSite type.
@@ -1373,6 +1370,9 @@ class Cookie:
 
     #: True if cookie partition key is opaque.
     partition_key_opaque: typing.Optional[bool] = None
+
+    #: True if cookie is SameParty.
+    same_party: typing.Optional[bool] = None
 
     def to_json(self) -> T_JSON_DICT:
         json: T_JSON_DICT = dict()
@@ -1410,7 +1410,7 @@ class Cookie:
             secure=bool(json['secure']),
             session=bool(json['session']),
             priority=CookiePriority.from_json(json['priority']),
-            same_party=bool(json['sameParty']),
+            same_party=bool(json['sameParty']) if json.get('sameParty', None) is not None else None,
             source_scheme=CookieSourceScheme.from_json(json['sourceScheme']),
             source_port=int(json['sourcePort']),
             expires=float(json['expires']) if json.get('expires', None) is not None else None,
@@ -2318,7 +2318,7 @@ class ClientSecurityState:
 
     initiator_ip_address_space: IPAddressSpace
 
-    private_network_request_policy: PrivateNetworkRequestPolicy
+    private_network_request_policy: typing.Optional[PrivateNetworkRequestPolicy] = None
 
     def to_json(self) -> T_JSON_DICT:
         json: T_JSON_DICT = dict()
@@ -2332,7 +2332,7 @@ class ClientSecurityState:
         return cls(
             initiator_is_secure_context=bool(json['initiatorIsSecureContext']),
             initiator_ip_address_space=IPAddressSpace.from_json(json['initiatorIPAddressSpace']),
-            private_network_request_policy=PrivateNetworkRequestPolicy.from_json(json['privateNetworkRequestPolicy']),
+            private_network_request_policy=PrivateNetworkRequestPolicy.from_json(json['privateNetworkRequestPolicy']) if json.get('privateNetworkRequestPolicy', None) is not None else None,
         )
 
 
